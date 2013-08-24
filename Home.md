@@ -8,4 +8,4 @@ Kochiku integrates with git repositories stored in github (including github ente
 
 ## Installing
 
-Kochiku consists of a centralized server, which
+Kochiku consists of a centralized server, which partitions jobs and enqueues each of the parts into job queues, and a potentially large number of workers, which take jobs from that queue and run them. You'll need to install an SQL database (MySQL is well tested but others probably work), Redis (which is used for resque jobs), and have a server on which you can run rails. See the README file in the kochiku repository for more details.
