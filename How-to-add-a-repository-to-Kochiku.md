@@ -2,4 +2,4 @@ Adding a repository is done through Kochiku's web interface. To get to the new r
 
 Fill out the form fields to add your repository to Kochiku.
 
-For information about configuring your repository for Kochiku, take a look at the kochiku.yml page (TODO link).
+For information about configuring your repository for Kochiku, take a look at the [[kochiku.yml]] page.
