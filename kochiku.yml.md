@@ -1,4 +1,4 @@
-The primary feature of Kochiku, build sharding, is configured by a kochiku.yml file that needs to be added to each repository.
+The primary feature of Kochiku, build sharding, is configured by a kochiku.yml file that needs to be added to each repository. Kochiku expects the `kochiku.yml` to be located at **config/kochiku.yml**.
 
 ### Settings
 
@@ -23,7 +23,7 @@ Each target has the following properties:
 
 **manifest** (optional): pointer to a YAML file within the repository which lists the slowest test files in YAML array format. These files will be evenly distributed across the shards as much as possible.
 
-### Examples
+### Example
 
 ```yml
 ruby:
