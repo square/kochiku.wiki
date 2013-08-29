@@ -1,5 +1,4 @@
-Hacking on Kochiku
-==================
+Thank you for your interest in improving Kochiku. Here are some instructions to get you up and running quickly.
 
 Contribution Agreement
 ----------------------
