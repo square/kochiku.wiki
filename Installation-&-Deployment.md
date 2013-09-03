@@ -13,7 +13,7 @@ When you deploy the Kochiku web server, `config/database.production.yml` is copi
 
 ##### Redis
 
-Kochiku uses Redis to back its job system, which is built on [Resque](https://github.com/resque/resque).
+Kochiku uses [Resque](https://github.com/resque/resque) for its job system, which depends on Redis.
 
 After you install Redis on the server machine, you don't need to configure it beyond ensuring that it's running on the default port (6379).
 
@@ -44,13 +44,13 @@ cap deploy
 
 **Note:** The Kochiku worker implementation lives in a separate repository: [square/kochiku-worker](https://github.com/square/kochiku-worker). You need to clone that repository in addition to the main Kochiku repository.
 
-Like the web server, Kochiku workers are deployed with Capistrano. To deploy, you need to provide the following information in `kochiku-worker/config/deploy-hosts.yml`:
+Like the web server, Kochiku workers are deployed with Capistrano. To deploy, you need to provide the following information in `kochiku-worker/config/deploy_hosts.yml`:
 
 * The location of the Kochiku web server
 * The location of the Kochiku Redis server
 * The hostnames of all worker machines
 
-When you deploy workers, `kochiku-worker/config/deploy-hosts.yml` is copied from your machine to each worker machine at `config/kochiku-worker.yml`.
+When you deploy workers, the values in `kochiku-worker/config/deploy_hosts.yml` on your local machine are used to create a new `config/kochiku-worker.yml` file on each worker host.
 
 If you need to customize the deploy, copy `kochiku-worker/config/deploy.custom.rb.sample` to `kochiku-worker/config/deploy.custom.rb` and specify additional Capistrano tasks or override the existing tasks in `kochiku-worker/config/deploy.rb`.
 
@@ -61,7 +61,7 @@ git clone https://github.com/square/kochiku-worker.git
 cd kochiku-worker
 gem install bundler
 bundle install
-# Edit config/deploy-hosts.yml
+# Edit config/deploy_hosts.yml
 # Edit config/deploy.custom.rb (optional)
 cap deploy
 ```
