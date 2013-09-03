@@ -1,4 +1,4 @@
-The Kochiku web server requires two data stores: MySQL (5.0 or later) and Redis (2.2 or later). Installation instructions for these data stores are available on the respective project websites. Kochiku worker machines do not require these data stores.
+The Kochiku web server requires two data stores: MySQL (5.0 or later) and Redis (2.2 or later). Installation instructions for these data stores are available on their respective project websites. Kochiku worker machines do not require these data stores.
 
 ### Configuring MySQL
 
