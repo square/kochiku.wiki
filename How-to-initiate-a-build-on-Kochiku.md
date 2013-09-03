@@ -1,27 +1,30 @@
-There are several ways to start a build on Kochiku. Some of the methods are automatic and happen in the background and some of them are manual, initiated by a user.
+In addition to performing manual Kochiku builds, you can configure Kochiku to perform automatic builds in response to certain events.
 
-### Automatic methods
+### Automatic builds
 
-Important: In order for Kochiku to be aware that new commits have occurred you need to add a web hook to your Git server to notify Kochiku.
+To configure automatic builds, you need to add a web hook to your Git server.
 
-If you are using Github, view the instructions for [Adding a Webhook](https://help.github.com/articles/post-receive-hooks#adding-a-webhook). Configure the webhook to post to http://YOUR-KOCHIKU-HOST/pull-request-builder.
+If you're using Github, see the instructions for [Adding a Webhook](https://help.github.com/articles/post-receive-hooks#adding-a-webhook). Configure the webhook to post to `http://YOUR-KOCHIKU-HOST/pull-request-builder`.
 
-#### New commits are pushed to Master
+#### Build on push to master
 
-If the repository is configured in Kochiku with the "build on push" option enabled, Kochiku will start a new build when new commits are pushed to the master branch.
+If you enable the **Build on push** option in the settings for a repository, Kochiku starts a  build whenever commits are pushed to the repository's master branch.
 
-#### A new pull request is created
+#### Build on pull request
 
-If the repository is configured in Kochiku with the "build pull-requests" option enabled, Kochiku will start a new build when a new pull request is created or changed. Every time a push occurs on a branch with an open pull request, Kochiku will start a new build for that branch.
+If you enable the **Build pull requests** option in the settings for a repository, Kochiku starts a build whenever a pull request is created or a branch with an open pull request is updated.
 
-### Manual methods
+### Manual builds
 
-#### kochiku-build script
+#### Run the `kochiku-build` script
 
-kochiku-build is a shell script you can run to start a build. Copy [kochiku-build.sh.sample](https://github.com/square/kochiku/blob/master/script/kochiku-build.sh.sample) to somewhere on your path, and edit it with the hostname of your kochiku server. To start a build you can execute kochiku-build from any repository on your computer that has been added to Kochiku.
+You can run the `kochiku-build` shell script to start a build. Copy [kochiku-build.sh.sample](https://github.com/square/kochiku/blob/master/script/kochiku-build.sh.sample) to somewhere on your path and edit it to use the hostname of your kochiku server. To start a build, run  `kochiku-build` from any repository on your computer that has been added to Kochiku.
 
-Starting a build with this script will create a "developer" project within the repository. These projects are prefixed with the hostname of the computer initiating the build. The purpose of this is to separate developer builds from the CI builds of the master branch.
+Starting a build with this script creates a "developer" project in Kochiku. These projects are prefixed with the hostname of the computer initiating the build. This separates developer builds from the CI builds of the repository's master branch.
 
-#### Click build button in the user interface
+#### Start a build with the Kochiku web UI
 
-In the main project for a repository, there is a Build button which means to build the master branch. For developer projects there is a similar button, but with a text box in which you put the git revision that you want to build.
+Each Kochiku project page has a **Build** button in the upper-right corner.
+
+* From the main project page for a repository, click **Build** to build the master branch.  
+* From any developer project page for a repository, first provide a git revision number in the textbox next to the **Build** button, then click **Build** to build that revision.
