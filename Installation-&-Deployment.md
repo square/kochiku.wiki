@@ -1,6 +1,8 @@
+### Configuring data stores
+
 The Kochiku web server requires two data stores: MySQL (5.0 or later) and Redis (2.2 or later). Installation instructions for these data stores are available on their respective project websites. Kochiku worker machines do not require these data stores.
 
-### Configuring MySQL
+##### MySQL
 
 After you install MySQL on the machine that will run the Kochiku web server:
 
@@ -9,7 +11,7 @@ After you install MySQL on the machine that will run the Kochiku web server:
 
 When you deploy the Kochiku web server, `config/database.production.yml` is copied from your machine to the server machine at `config/database.yml`.
 
-### Configuring Redis
+##### Redis
 
 Kochiku uses Redis to back its job system, which is built on [Resque](https://github.com/resque/resque).
 
