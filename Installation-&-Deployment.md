@@ -1,35 +1,65 @@
-### MySQL Installation
+The Kochiku web server requires two data stores: MySQL (5.0 or later) and Redis (2.2 or later). Installation instructions for these data stores are available on the respective project websites. Kochiku worker machines do not require these data stores.
 
-It is up to you to figure out how to install MySQL on your server. Any version greater than or equal to MySQL 5.0 should be fine.
+### Configuring MySQL
 
-Once MySQL is installed, you'll need to create a kochiku database as well as a kochiku MySQL user. The connection details go in config/database.production.yml. It is recommended that you copy the sample file from `config/database.production.yml.sample` to `config/database.production.yml` and edit the config. During a deploy of the Kochiku web server, `config/database.production.yml` is copied from the machine deploying to the server at `config/database.yml`.
+After you install MySQL on the machine that will run the Kochiku web server:
 
-### Redis Installation
+1. Create a kochiku database and a kochiku MySQL user on the server machine.
+2. On your own machine, copy the sample configuration file from `config/database.production.yml.sample` to `config/database.production.yml` and edit it to include your database's connection details.
 
-Kochiku requires Redis because it is the datastore that backs its job system built on [Resque](https://github.com/resque/resque). It is up to you to figure out how to install Redis on your server. Any version greater or equal to Redis 2.2 should be fine.
+When you deploy the Kochiku web server, `config/database.production.yml` is copied from your machine to the server machine at `config/database.yml`.
 
-Redis does not require any configuration as long as it is running on the default port (6379) and on the same server as Kochiku Web. You would need to edit kochiku source to run on a different host or port.
+### Configuring Redis
 
-### Kochiku Web Server Installation
+Kochiku uses Redis to back its job system, which is built on [Resque](https://github.com/resque/resque).
 
-Kochiku is a Ruby on Rails project that is deployed with Capistrano. All of the configuration is handled by a `application.yml` file inside the `config` directory. You will need to maintain changes to this file on your Kochiku server. There are several options for this. Two that we can think of are: A) place `application.yml` within Capistrano's shared directory and create a symlink to it from `config/application.yml` B) fork Kochiku to your private git server and commit your modifications to `application.yml`.
+After you install Redis on the server machine, you don't need to configure it beyond ensuring that it's running on the default port (6379).
 
-Before the Capistrano deploy will work, you will need to copy `config/deploy.custom.rb.sample` to `config/deploy.custom.rb` and set the host value for `kochiku_host`. If you need to customize the deploy further you can also add additional Capistrano tasks or override any of the ones defined in `config/deploy.rb`.
+### Installing the web server
 
-### Kochiku Worker Installation
+Kochiku is a Ruby on Rails project that is deployed with Capistrano. Configuration information is specified in `kochiku/config/application.yml`. You need to maintain changes to this file on your Kochiku server. You can do this with any of the following methods:
 
-Kochiku worker is setup and deployed by Capistrano. In order to deploy you will need to set the location of your kochiku web server, redis server, and hostnames of worker machines in `kochiku-worker/config/application.yml`. During the deploy, the values inside your local `config/application.yml` are written to a file called `config/kochiku-worker.yml` on each worker host.
+* Put `application.yml` in Capistrano's shared directory and create a symlink to it from `kochiku/config/application.yml`.
+* Fork Kochiku to your private git server and commit your modifications to `application.yml`.
 
-You may need to customize the capistrano deploy. To do this, you should create a `config/deploy.custom.rb` with additional capistrano tasks or to override any of the ones defined in `config/deploy.rb`. There is a sample override file at `config/deploy.custom.rb.sample` that you can start from.
+Before you deploy the web server, copy `kochiku/config/deploy.custom.rb.sample` to `kochiku/config/deploy.custom.rb` and set the host value for `kochiku_host` to point to your server machine.
+
+If you need to customize the deploy, edit `kochiku/config/deploy.custom.rb` to specify additional Capistrano tasks or override the existing tasks in `kochiku/config/deploy.rb`.
+
+##### Basic web server deployment steps
 
 ```
-cp config/deploy.custom.rb.sample config/deploy.custom.rb
+git clone https://github.com/square/kochiku.git
+cd kochiku
+gem install bundler
+bundle install
+# Edit config/application.yml
+# Edit config/deploy.custom.rb
+cap deploy
 ```
+
+### Installing workers
+
+**Note:** The Kochiku worker implementation lives in a separate repository: [square/kochiku-worker](https://github.com/square/kochiku-worker). You need to clone that repository in addition to the main Kochiku repository.
+
+Like the web server, Kochiku workers are deployed with Capistrano. To deploy, you need to provide the following information in `kochiku-worker/config/deploy-hosts.yml`:
+
+* The location of the Kochiku web server
+* The location of the Kochiku Redis server
+* The hostnames of all worker machines
+
+When you deploy workers, `kochiku-worker/config/deploy-hosts.yml` is copied from your machine to each worker machine at `config/kochiku-worker.yml`.
+
+If you need to customize the deploy, copy `kochiku-worker/config/deploy.custom.rb.sample` to `kochiku-worker/config/deploy.custom.rb` and specify additional Capistrano tasks or override the existing tasks in `kochiku-worker/config/deploy.rb`.
+
+##### Basic worker deployment steps
 
 ```
 git clone https://github.com/square/kochiku-worker.git
+cd kochiku-worker
 gem install bundler
 bundle install
-# update config/application.yml
+# Edit config/deploy-hosts.yml
+# Edit config/deploy.custom.rb (optional)
 cap deploy
 ```
