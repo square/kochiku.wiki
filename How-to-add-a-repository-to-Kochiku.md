@@ -10,7 +10,7 @@ For information about configuring your repository for Kochiku, see [[kochiku.yml
 
 ### Pre-test setup
 
-If your test suite requires any setup before running, you can point Kochiku to a shell script in your repository with the **Test Command** field in your project's settings. This script is responsible for setting up your environment from scratch. Here's a simple example for a Rails project that uses RSpec: 
+If your test suite requires any setup before running, you can point Kochiku to a shell script in your repository with the **Test Command** field in your project's settings. This script is responsible for setting up the environment and running the tests. The exit code for this script is used to determine if the tests passed or failed. Here's a simple example for a Rails project that uses RSpec: 
 
 ```sh
 #!/usr/bin/env bash
