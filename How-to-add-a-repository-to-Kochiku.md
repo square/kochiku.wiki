@@ -1,12 +1,16 @@
-Adding a repository is done through Kochiku's web interface. To get to the new repository page, click the "Repositories" link in the top right and then the "Add repository" link.
+Add a repository to Kochiku with the web interface.
 
-Fill out the form fields to add your repository to Kochiku.
+1. From the Kochiku homepage, click **Repositories** in the top right.
+2. Click **Add Repository**.
+3. Fill out the form and click **Create**.
 
-For information about configuring your repository for Kochiku, take a look at the [[kochiku.yml]] page.
+If you need to change any form fields after you add a repository, open the project in the web interface and click **Settings**.
 
-### The test command
+For information about configuring your repository for Kochiku, see [[kochiku.yml]].
 
-If your test suite requires any setup, it's best to create a shell script inside of your repository and set the test command to your shell script. This script is responsible for setting up your environment from scratch. This is a simple example for a Rails project that uses RSpec: 
+### Pre-test setup
+
+If your test suite requires any setup before running, you can point Kochiku to a shell script in your repository with the **Test Command** field in your project's settings. This script is responsible for setting up your environment from scratch. Here's a simple example for a Rails project that uses RSpec: 
 
 ```sh
 #!/usr/bin/env bash
@@ -38,17 +42,19 @@ success=$?
 exit $success
 ```
 
-Kochiku will make the following environment variables available to your shell script:
+Kochiku makes the following environment variables available to your shell script:
 
-* `TEST_RUNNER`: The target that was specified in kochiku.yml. An example value would be `rspec` or `cucumber`.
-* `RUN_LIST`: A comma delimited list of test files to be executed with this build part.
-* `GIT_COMMIT`: The ref for the git commit under test.
-* `GIT_BRANCH`: Will contain the branch name if a build was requested for a particular branch.
+* `TEST_RUNNER`: The target that was specified in kochiku.yml. Example values are `rspec` or `cucumber`.
+* `RUN_LIST`: A comma-delimited list of test files to execute with this build part.
+* `GIT_COMMIT`: The ref for the git commit being tested.
+* `GIT_BRANCH`: The branch name, if a build was requested for a particular branch.
 
-### How do I tag a green build?
+### Reacting to a green build
 
-Kochiku can update a git tag or branch after a green build for you automatically. On your repositories settings page simply choose tags or branches add a comma separated list of tags.
+##### Updating tags or branches
 
-### What if I need to run a script after my build succeeds?
+When a build succeeds, Kochiku can update git tags or branches for you automatically. In your project's settings, provide a comma-separated list of tags in the **Tag commit with** field. If you want Kochiku to push the green build to other branches instead of adding tags, enable **Use branches instead of tags** and provide the branch names in the **Tag commit with** field.
 
-Kochiku supports this via the "On a green CI build run:" setting. This script will only be run once per successful build.
+##### Custom tasks
+
+You can point Kochiku to a shell script in your repository that it runs when a build is green. To do so, specify the script's location in the **Run** field of your project's settings.
