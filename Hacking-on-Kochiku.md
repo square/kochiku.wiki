@@ -5,7 +5,7 @@ Contribution Agreement
 
 Kochiku is developed and maintained by engineers at [Square, Inc](https://squareup.com). Square requests that any developers who wish to make open source contributions to Kochiku first sign Square's (super simple) [Individual Contributor License Agreement (CLA)](https://spreadsheets.google.com/spreadsheet/viewform?formkey=dDViT2xzUHAwRkI3X3k5Z0lQM091OGc6MQ&ndplr=1).
 
-Developers only have the sign the CLA once ever.
+Developers only have to sign the CLA once ever.
 
 Running Kochiku in development
 ------------------------------
