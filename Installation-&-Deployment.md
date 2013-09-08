@@ -17,6 +17,10 @@ Kochiku uses [Resque](https://github.com/resque/resque) for its job system, whic
 
 After you install Redis on the server machine, you don't need to configure it beyond ensuring that it's running on the default port (6379).
 
+##### Javascript
+
+Kochiku uses [execjs]( https://github.com/sstephenson/execjs) for the javascript requirements and you will need to have one of the javascript environments listed on the web server.
+
 ### Installing the web server
 
 Kochiku is a Ruby on Rails project that is deployed with Capistrano. Configuration information is specified in `kochiku/config/application.yml`. You need to maintain changes to this file on your Kochiku server. You can do this with any of the following methods:
