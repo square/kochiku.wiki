@@ -19,7 +19,7 @@ After you install Redis on the server machine, you don't need to configure it be
 
 ##### Javascript
 
-Kochiku uses [execjs]( https://github.com/sstephenson/execjs) for the javascript requirements and you will need to have one of the javascript environments listed on the web server.
+Kochiku (like other Rails applications using the asset pipeline) uses [execjs]( https://github.com/sstephenson/execjs) for the javascript requirements and you will need to have one of the javascript environments listed on the web server.
 
 ### Installing the web server
 
