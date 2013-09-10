@@ -67,5 +67,6 @@ gem install bundler
 bundle install
 # Edit config/deploy_hosts.yml
 # Edit config/deploy.custom.rb (optional)
+cap deploy:setup
 cap deploy
 ```
