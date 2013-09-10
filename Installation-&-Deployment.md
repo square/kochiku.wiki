@@ -41,6 +41,7 @@ gem install bundler
 bundle install
 # Edit config/application.yml
 # Edit config/deploy.custom.rb
+cap deploy:setup
 cap deploy
 ```
 
