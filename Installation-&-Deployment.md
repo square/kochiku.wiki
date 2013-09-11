@@ -23,7 +23,7 @@ Kochiku (like other Rails applications using the asset pipeline) uses [execjs]( 
 
 ### Installing the web server
 
-Kochiku is a Ruby on Rails project that is deployed with Capistrano. Configuration information is specified in `kochiku/config/application.yml`. You need to maintain changes to this file on your Kochiku server. You can do this with any of the following methods:
+Kochiku is a Ruby on Rails project. Although you can run it locally using `rails server`, you will typically be deploying with Capistrano. Configuration information is specified in `kochiku/config/application.yml`. You need to maintain changes to this file on your Kochiku server. You can do this with any of the following methods:
 
 * Put `application.yml` in Capistrano's shared directory and create a symlink to it from `kochiku/config/application.yml`.
 * Fork Kochiku to your private git server and commit your modifications to `application.yml`.
