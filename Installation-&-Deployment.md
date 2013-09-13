@@ -45,6 +45,14 @@ cap deploy:setup
 cap deploy
 ```
 
+#### Configuring the github access token
+
+Generate an API access token for the github account and store it on the server in a file called `/app/kochiku/secrets/kochiku-secret.yml` with the following format:
+
+```
+oauth: <put the token here>
+```
+
 ### Installing workers
 
 **Note:** The Kochiku worker implementation lives in a separate repository: [square/kochiku-worker](https://github.com/square/kochiku-worker). You need to clone that repository in addition to the main Kochiku repository.
