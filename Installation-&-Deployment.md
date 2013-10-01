@@ -47,7 +47,7 @@ cap deploy
 
 #### Configuring the github access token
 
-Generate an API access token for the github account and store it on the server in a file called `/app/kochiku/secrets/kochiku-secret.yml` with the following format:
+Generate an API access token for the github account and store it on the server in a file called `/app/kochiku/secrets/kochiku-github.yaml` with the following format:
 
 ```
 oauth: <put the token here>
