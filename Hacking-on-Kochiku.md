@@ -49,5 +49,9 @@ Running the tests
 
 ```sh
 # from the top level of the kochiku repository
+
+# create kochiku_test mysql database
+rake db:test:prepare
+
 bundle exec rspec
 ```
