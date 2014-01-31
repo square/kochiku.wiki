@@ -2,7 +2,9 @@ This page is meant to detail changes that are made to Kochiku for the benefit of
 
 ***
 
-UPCOMING: Kochiku migrated from Rails 3.2 to Rails 4. If you deploy with Capistrano, when performing the Kochiku deploy upgrading from Rails 3 to Rails 4 you will run into an asset pipeline + capistrano conflict. Follow the instructions on the [Capistrano wiki (Upgrading to Rails 4)](https://github.com/capistrano/capistrano/wiki/Upgrading-to-Rails-4) for a resolution. The gist of it is that you will need to remove the `shared/assets/manifest.yml` file and start the deploy again.
+01/30/2014:
+
+Kochiku migrated from Rails 3.2 to Rails 4. If you deploy with Capistrano, when performing the Kochiku deploy upgrading from Rails 3 to Rails 4 you will run into an asset pipeline + capistrano conflict. Follow the instructions on the [Capistrano wiki (Upgrading to Rails 4)](https://github.com/capistrano/capistrano/wiki/Upgrading-to-Rails-4) for a resolution. The gist of it is that you will need to remove the `shared/assets/manifest.yml` file and start the deploy again.
 
 01/29/2014:
 
