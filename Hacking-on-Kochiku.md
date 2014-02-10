@@ -12,7 +12,7 @@ Running Kochiku in development
 
 ### Dependencies
 
-* Ruby 2.0
+* Ruby 2.1
 * MySQL >= 5.0
 * Redis >= 2.2
 
