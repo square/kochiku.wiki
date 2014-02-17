@@ -19,7 +19,7 @@ Each target has the following properties:
 
 **queue_override** (optional): by default, shards are run on either the 'ci' or 'developer' resque queue. If you have a reason to run the test shards on a queue with a different name, use queue_override to specify it. You will need to make sure your kochiku workers are listening for jobs on that queue as well.
 
-**balance** (optional, default alphabetically): determines how the test files are sharded. Balance strategies are alphabetically, round_robin, shuffle, size (test file size), and isolated (one file per shard).
+**balance** (optional, default round_robin): determines how the test files are sharded. Balance strategies are alphabetically, round_robin, shuffle, size (test file size), and isolated (one file per shard).
 
 **manifest** (optional): pointer to a YAML file within the repository which lists the slowest test files in YAML array format. These files will be evenly distributed across the shards as much as possible.
 
