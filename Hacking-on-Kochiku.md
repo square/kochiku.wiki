@@ -40,8 +40,8 @@ QUEUES=high,partition rake resque:work
 Start by cloning the [kochiku worker](https://github.com/square/kochiku-worker) repo to anywhere on your machine and cd into it.
 
 ```sh
-# run a worker; '*' means the worker will run jobs placed on any queue
-QUEUE='*' rake resque:work
+# run a worker
+QUEUE=ci,developer rake resque:work
 ```
 
 Running the tests
