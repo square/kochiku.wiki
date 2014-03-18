@@ -45,6 +45,16 @@ cap deploy:setup
 cap deploy
 ```
 
+##### Web server configuration (optional)
+In order to view gzipped artifacts (e.g. log files) in the browser (as opposed to having them be downloads), make sure that you web server sets the `Content-Encoding` header. For example, for nginx, add the following to your nginx config file:
+
+```
+location ~* log_files.*?\.gz {
+    types { text/plain gz; }
+    add_header Content-Encoding gzip;
+}
+```
+
 #### Configuring the github access token
 
 Generate an API access token for the github account and store it on the server in a file called `/app/kochiku/secrets/kochiku-github.yaml` with the following format:
