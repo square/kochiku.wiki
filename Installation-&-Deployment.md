@@ -85,7 +85,7 @@ cd kochiku-worker
 gem install bundler
 bundle install
 # Edit config/deploy_hosts.yml
-# Edit config/deploy.custom.rb (optional)
-cap deploy:setup
-cap deploy
+# Edit config/deploy/production.rb
+# Customize deployment further by adding cap tasks to lib/capistrano/tasks/
+cap production deploy
 ```
