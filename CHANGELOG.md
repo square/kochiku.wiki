@@ -2,6 +2,12 @@ This page is meant to detail changes that are made to Kochiku for the benefit of
 
 ***
 
+**06/26/2014**
+
+Added an option to have users notified when a build is successful. [#89]
+
+Changed GitRepo to handle more URL related tasks, including better submodule support. [#91]
+
 **06/13/2014:**
 
 Switch from average to median calculation for project build time. [#88](https://github.com/square/kochiku/pull/88)
