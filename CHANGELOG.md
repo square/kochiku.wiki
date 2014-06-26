@@ -4,9 +4,9 @@ This page is meant to detail changes that are made to Kochiku for the benefit of
 
 **06/26/2014**
 
-Added an option to have users notified when a build is successful. [#89]
+Added an option to have users notified when a build is successful. [#89](https://github.com/square/kochiku/pull/89)
 
-Changed GitRepo to handle more URL related tasks, including better submodule support. [#91]
+Changed GitRepo to handle more URL related tasks, including better submodule support. [#91](https://github.com/square/kochiku/pull/91)
 
 **06/13/2014:**
 
