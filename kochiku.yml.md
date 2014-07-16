@@ -1,4 +1,4 @@
-The primary feature of Kochiku, build sharding, is configured by a kochiku.yml file that needs to be added to each repository. Kochiku expects the `kochiku.yml` to be located at **config/kochiku.yml**.
+The primary feature of Kochiku, build sharding, is configured by a kochiku.yml file that needs to be added to each repository. Kochiku will look for a `kochiku.yml` in the root directory of your project or inside of a config folder (e.g., `project/kochiku.yml`, `project/config/kochiku.yml`).
 
 ### Settings
 
