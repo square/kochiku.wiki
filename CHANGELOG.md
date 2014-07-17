@@ -2,6 +2,14 @@ This page is meant to detail changes that are made to Kochiku for the benefit of
 
 ***
 
+**07/17/2014**
+
+Moved the test-command into kochiku.yml and added support for uploading additional log files. [#101] (https://github.com/square/kochiku/pull/101)
+
+Added a health page for projects to track flaky tests. [#104] (https://github.com/square/kochiku/pull/104)
+
+Removed support for git notes. [#105] (https://github.com/square/kochiku/pull/105)
+
 **06/26/2014**
 
 Added an option to have users notified when a build is successful. [#89](https://github.com/square/kochiku/pull/89)
