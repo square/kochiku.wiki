@@ -4,6 +4,12 @@ The primary feature of Kochiku, build sharding, is configured by a kochiku.yml f
 
 **ruby**: Array list of the ruby versions to execute the full test suite against. Omit this option for a non-ruby build, or if you want to just rely on a `.ruby-version` or `.rvmrc` file.
 
+**log_file_globs**: Array list of globs that the kochiku-worker will be told to upload as log files.
+
+**on_success_script**: The shell command to run in the repo after a build completely passes; this takes precedence over the command specified in the web-UI.
+
+**test_command**: The shell command to run to execute the build; this takes precedence over the command specified in the web-UI.
+
 **targets**: Array list of different test types within the repository.
 
 
@@ -27,8 +33,12 @@ Each target has the following properties:
 
 ```yml
 ruby:
- - 2.0.0
- - jruby
+  - 2.0.0
+  - jruby
+
+log_file_globs:
+  - log/test.log
+
 targets:
   - type: unit
     glob: spec/unit/**/*_spec.rb
