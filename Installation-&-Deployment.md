@@ -28,9 +28,9 @@ Kochiku is a Ruby on Rails project. Although you can run it locally using `rails
 * Put `application.yml` in Capistrano's shared directory and create a symlink to it from `kochiku/config/application.yml`.
 * Fork Kochiku to your private git server and commit your modifications to `application.yml`.
 
-Before you deploy the web server, copy `kochiku/config/deploy.custom.rb.sample` to `kochiku/config/deploy.custom.rb` and set the host value for `kochiku_host` to point to your server machine.
+Before you deploy the web server, edit `kochiku/config/application.yml` to set the host value for `kochiku_host` to point to your server machine.
 
-If you need to customize the deploy, edit `kochiku/config/deploy.custom.rb` to specify additional Capistrano tasks or override the existing tasks in `kochiku/config/deploy.rb`.
+If you need to customize the deploy, edit `kochiku/config/deploy/production.rb` to specify additional Capistrano tasks or override the existing tasks in `kochiku/config/deploy.rb`.
 
 ##### Basic web server deployment steps
 
@@ -40,7 +40,7 @@ cd kochiku
 gem install bundler
 bundle install
 # Edit config/application.yml
-# Edit config/deploy.custom.rb
+# Edit config/deploy/production.rb
 cap deploy:setup
 cap deploy
 ```
@@ -75,7 +75,7 @@ Like the web server, Kochiku workers are deployed with Capistrano. To deploy, yo
 
 When you deploy workers, the values in `kochiku-worker/config/deploy_hosts.yml` on your local machine are used to create a new `config/kochiku-worker.yml` file on each worker host.
 
-If you need to customize the deploy, copy `kochiku-worker/config/deploy.custom.rb.sample` to `kochiku-worker/config/deploy.custom.rb` and specify additional Capistrano tasks or override the existing tasks in `kochiku-worker/config/deploy.rb`.
+If you need to customize the deploy, edit `kochiku-worker/config/deploy/production.rb` to specify additional Capistrano tasks or override the existing tasks in `kochiku-worker/config/deploy.rb`.
 
 ##### Basic worker deployment steps
 
