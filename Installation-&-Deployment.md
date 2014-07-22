@@ -41,8 +41,7 @@ gem install bundler
 bundle install
 # Edit config/application.yml
 # Edit config/deploy/production.rb
-cap deploy:setup
-cap deploy
+cap production deploy
 ```
 
 ##### Web server configuration (optional)
