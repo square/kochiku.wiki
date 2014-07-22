@@ -10,7 +10,7 @@ For information about configuring your repository for Kochiku, see [[kochiku.yml
 
 ### The Test Command script
 
-You must point Kochiku to an executable script in your repository with the **Test Command** field in your project's settings. This script is responsible for setting up the test environment and running the tests. The exit code for this script is used to determine if the tests passed or failed. Here's a simple example for a Rails project that uses RSpec: 
+You must point Kochiku to an executable script in your repository with the **Test Command** field in your project's kochiku.yml. This script is responsible for setting up the test environment and running the tests. The exit code for this script is used to determine if the tests passed or failed. Here's a simple example for a Rails project that uses RSpec: 
 
 ```sh
 #!/usr/bin/env bash
