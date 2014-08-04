@@ -1,10 +1,10 @@
 The primary feature of Kochiku, build sharding, is configured by a kochiku.yml file that needs to be added to each repository. Kochiku will look for a `kochiku.yml` in the root directory of your project or inside of a config folder (e.g., `project/kochiku.yml`, `project/config/kochiku.yml`).
 
-### Settings
+### Project Settings
 
 **ruby**: Array list of the ruby versions to execute the full test suite against. Omit this option for a non-ruby build, or if you want to just rely on a `.ruby-version` or `.rvmrc` file.
 
-**log_file_globs**: Array list of globs that the kochiku-worker will be told to upload as log files.
+**log_file_globs**: Array list of globs that the kochiku-worker upload as log files.
 
 **on_success_script**: The shell command to run in the repo after a build completely passes; this takes precedence over the command specified in the web-UI.
 
@@ -12,14 +12,17 @@ The primary feature of Kochiku, build sharding, is configured by a kochiku.yml f
 
 **targets**: Array list of different test types within the repository.
 
+### Target Settings
 
 Each target has the following properties:
 
-**glob**: a ruby-style glob of the files to run as part of this target
+**type**: a string which your test script (e.g. `script/ci`) can use to decide how to run tests.
 
-**type**: a string which your test script (e.g. `script/ci`) can use to decide how to run tests
+**glob**: a ruby-style glob of the files to run as part of this target.
 
-**workers** (optional): integer number of shards to divide this target into when partitioning the build
+**log_file_globs**: Array list of globs that the kochiku-worker upload as log files. The value of `log_file_globs` on the target overrides the project level `log_file_globs`, if one has been set.
+
+**workers** (optional, default 1): integer number of shards to divide this target into when partitioning the build.
 
 **retry_count** (optional, default 0): if greater than 0, automatically retry a failed shard X times.
 
@@ -36,17 +39,21 @@ ruby:
   - 2.0.0
   - jruby
 
+test_command: 'script/ci'
+
 log_file_globs:
-  - log/test.log
+  - log/*.log
 
 targets:
   - type: unit
     glob: spec/unit/**/*_spec.rb
     workers: 4
-    balance: alphabetically
+    balance: round_robin
+    log_file_globs:
+      - log/test.log
   - type: integration
     glob: spec/integration/**/*_spec.rb
     workers: 1
-    balance: shuffle
+    balance: round_robin
     retry_count: 2
 ```
