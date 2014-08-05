@@ -10,6 +10,8 @@ The primary feature of Kochiku, build sharding, is configured by a kochiku.yml f
 
 **test_command**: The shell command to run to execute the build; this takes precedence over the command specified in the web-UI.
 
+**partitioner**: Select partitioning logic specific to your project. Currently the only supported partitioners are `maven` and the default, ruby-centric partitioner.
+
 **targets**: Array list of different test types within the repository.
 
 ### Target Settings
