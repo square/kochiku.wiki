@@ -8,7 +8,7 @@ The primary feature of Kochiku, build sharding, is configured by a kochiku.yml f
 
 **on_success_script**: The shell command to run in the repo after a build completely passes; this takes precedence over the command specified in the web-UI.
 
-**test_command**: The shell command to run to execute the build; this takes precedence over the command specified in the web-UI.
+**test_command**: The shell command to run to execute the build.
 
 **partitioner**: Select partitioning logic specific to your project. Currently the only supported partitioners are `maven` and the default, ruby-centric partitioner. [(More on the Maven Partitioner here.)](https://github.com/square/kochiku/wiki/Maven-Partitioner)
 
