@@ -59,3 +59,15 @@ targets:
     balance: round_robin
     retry_count: 2
 ```
+
+### Example: The Minimal `kochiku.yml`
+
+This is the bare minimum you need to stand up CI tests in Kochiku:
+
+```
+test_command: 'script/ci'
+targets:
+  - type: unit
+```
+
+You can put whatever you like for the `type` value of the target. It'll be set as the value of the `TEST_RUNNER` environment variable when Kochiku runs your `script/ci` script if you want to use it, but you can ignore it if you like.
