@@ -37,6 +37,7 @@ Each target has the following properties:
 ### Example
 
 ```yml
+language: ruby
 ruby:
   - 2.0.0
   - jruby
