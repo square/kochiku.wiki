@@ -56,10 +56,11 @@ location ~* log_files.*?\.gz {
 
 #### Configuring the github access token
 
-Generate an API access token for the github account and store it on the server in a file called `/app/kochiku/secrets/kochiku-github.yaml` with the following format:
+Generate an API access token for the github account. Place the API token in your own secrets.yml file. During deployment, overwrite Kochiku's empty config/secrets.yml file with your own.
 
 ```
-oauth: <put the token here>
+production:
+  github_oauth: <put the token here>
 ```
 
 ### Installing workers
