@@ -25,7 +25,7 @@ Kochiku (like other Rails applications using the asset pipeline) uses [execjs]( 
 
 Kochiku is a Ruby on Rails project. Although you can run it locally using `rails server`, you will typically be deploying with Capistrano. Configuration information is specified in `kochiku/config/application.yml`. You need to maintain changes to this file on your Kochiku server. You can do this with any of the following methods:
 
-* Put `application.yml` in Capistrano's shared directory and create a symlink to it from `kochiku/config/application.yml`.
+* Put `application.yml` in Capistrano's shared directory and create a symlink to it from current.
 * Fork Kochiku to your private git server and commit your modifications to `application.yml`.
 
 Before you deploy the web server, edit `kochiku/config/application.yml` to set the host value for `kochiku_host` to point to your server machine.
@@ -44,7 +44,7 @@ bundle install
 cap production deploy
 ```
 
-##### Web server configuration (optional)
+##### Web server configuration (recommended)
 In order to view gzipped artifacts (e.g. log files) in the browser (as opposed to having them be downloads), make sure that you web server sets the `Content-Encoding` header. For example, for nginx, add the following to your nginx config file:
 
 ```
@@ -56,11 +56,13 @@ location ~* log_files.*?\.gz {
 
 #### Configuring the github access token
 
-Generate an API access token for the github account. Place the API token in your own secrets.yml file. During deployment, overwrite Kochiku's empty config/secrets.yml file with your own.
+In order to use the Github integration you will need to [generate an API access token for the github account](https://help.github.com/articles/creating-an-access-token-for-command-line-use/).  Place the API token in a file on your server and then set the path to that file in the git_servers section of `config/application.yml`.
 
 ```
-production:
-  github_oauth: <put the token here>
+git_servers:
+  github.com:
+    type: github
+    oauth_token_file: /path/to/github_oauth_token
 ```
 
 ### Installing workers
