@@ -6,7 +6,7 @@ The primary feature of Kochiku, build sharding, is configured by a kochiku.yml f
 
 **log_file_globs**: Array list of globs that the kochiku-worker upload as log files.
 
-**on_success_script**: The shell command to run in the repo after a build completely passes; this takes precedence over the command specified in the web-UI.
+**on_success_script**: The shell command to run in the repo after a build completely passes.
 
 **test_command**: The shell command to run to execute the build.
 
