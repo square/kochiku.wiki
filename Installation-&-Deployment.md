@@ -94,4 +94,4 @@ cap production deploy
 
 ### Setting up log streaming
 
-We have an additional, optional component to support real time tailing of logs. The logstreamer is written in go, and resides in the kochiku-worker repository. The logstreamer needs to be compiled and then transferred to each worker. Detailed instructions on setting up log streaming are found in the README for the logstreamer: https://github.com/square/kochiku-worker/blob/master/logstreamer/README.md
+We have an additional, optional component to support real time tailing of logs. The logstreamer is written in go, and resides in the kochiku-worker repository. The logstreamer needs to be compiled and then transferred to each worker. Detailed instructions on setting up log streaming are found in the [README](https://github.com/square/kochiku-worker/blob/master/logstreamer/README.md) for the logstreamer.
