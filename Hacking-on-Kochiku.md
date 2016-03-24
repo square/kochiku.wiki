@@ -51,3 +51,9 @@ Running the tests
 # from the top level of the kochiku repository
 bundle exec rspec
 ```
+
+Tips
+--------------------------------
+
+### Integrate with external services
+Normally it's not easy to develop and test such functionality in your development environment since localhost cannot receive callbacks from external world. Thanks to [UltraHook](http://www.ultrahook.com/), now we can easily set up a proxy and enjoy hacking Kochiku!
