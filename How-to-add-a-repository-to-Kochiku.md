@@ -48,13 +48,14 @@ Kochiku makes the following environment variables available to your shell script
 * `RUN_LIST`: A comma-delimited list of test files to execute with this build part.
 * `GIT_COMMIT`: The ref for the git commit being tested.
 * `GIT_BRANCH`: The branch name, if a build was requested for a particular branch.
+* `KOCHIKU_ENV`: The `Rails.env` of the running Kochiku instance. Possible values are `development`, `staging`, `production`.
 
 ### Reacting to a green build
 
 ##### Updating tags or branches
 
-When a build succeeds, Kochiku can update git tags or branches for you automatically. In your project's settings, provide a comma-separated list of tags in the **Tag commit with** field. If you want Kochiku to push the green build to other branches instead of adding tags, enable **Use branches instead of tags** and provide the branch names in the **Tag commit with** field.
+When a build succeeds, Kochiku can update git branches for you automatically. In your project's settings, provide a comma-separated list of branches in the ** Update branches to last green commit** field.
 
 ##### Custom tasks
 
-You can point Kochiku to a shell script in your repository that it runs when a build is green. To do so, specify the script's location in the **Run** field of your project's settings.
+You can point Kochiku to a shell script in your repository that it runs when a build succeeds. To do so, specify the script's location in the **on_success_script** field of your [[kochiku.yml]].
